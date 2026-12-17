@@ -1,7 +1,7 @@
-<!-- BEGIN:aturan-umum-risto -->
-## Aturan umum Risto (wajib, berlaku untuk semua AI: Codex, Cursor, Copilot, Gemini, OpenCode, Goose, dll.)
+<!-- BEGIN:aturan-umum -->
+## Aturan umum (wajib untuk developer dan semua AI: Claude, Codex, Cursor, Copilot, Gemini, OpenCode, Goose, dll.)
 
-Baca bagian ini **sebelum menulis kode apa pun**. Sumbernya satu: `~/Desktop/projek/AGENTS.md`; disalin ke tiap proyek oleh `~/Desktop/projek/sync-aturan-ai.sh`. Jangan edit blok ini di proyek, edit sumbernya lalu jalankan script itu.
+Baca bagian ini **sebelum menulis kode apa pun**.
 
 ### 1. Git: jangan pernah kerja di `master` / `main`
 
@@ -40,7 +40,7 @@ Baca bagian ini **sebelum menulis kode apa pun**. Sumbernya satu: `~/Desktop/pro
 11. Teks UI dan pesan error untuk user: **Bahasa Indonesia**. Nama variabel/fungsi boleh bahasa Inggris.
 12. Tidak ada `console.log` sisa debug.
 
-### 4. Lazy senior developer (Ponytail)
+### 4. Lazy senior developer
 
 Kode terbaik adalah kode yang tidak perlu ditulis. Selesaikan **seluruh** masalah dengan kode baru sesedikit mungkin.
 
@@ -135,7 +135,7 @@ Gunakan skill `nextjs-express` untuk task yang berhubungan dengan:
 
 #### Expo (React Native Expo)
 
-Proyek dianggap **Expo** kalau `package.json` punya dependency `expo` (mis. higuard-mobile, sewain-mobile, HrisMobile, Hi_Guard_rn083, cgp_mobile_rn083). Untuk proyek Expo, aturan ini **menang atas** `react-native-cli` dan `rn-publish`. Skill `react-native-cli` tetap boleh dipakai untuk urusan UI/layout RN biasa (SafeArea, keyboard, StyleSheet), tapi jangan ikuti cara instalasi, build, atau rilis versi CLI.
+Proyek dianggap **Expo** kalau `package.json` punya dependency `expo`. Untuk proyek Expo, aturan ini **menang atas** `react-native-cli` dan `rn-publish`. Skill `react-native-cli` tetap boleh dipakai untuk urusan UI/layout RN biasa (SafeArea, keyboard, StyleSheet), tapi jangan ikuti cara instalasi, build, atau rilis versi CLI.
 
 Dipakai untuk task: Expo, Expo Router, EAS Build/Submit/Update, `app.json` / `app.config.*`, config plugin, development build, Expo Go, OTA update, `expo-*` module, NativeWind.
 
@@ -144,21 +144,21 @@ Untuk Expo:
 - **Jangan percaya ingatan.** Expo berubah tiap SDK. Cek versi `expo` di `package.json`, lalu baca docs versi itu: `https://docs.expo.dev/versions/v<major>.0.0/` dan indeks `https://docs.expo.dev/llms.txt`.
 - **Pasang library dengan `npx expo install <paket>`** (atau `bunx expo install` kalau ada `bun.lock`), bukan `npm install` / `yarn add` / `bun add`, supaya versinya cocok dengan SDK. Perbaiki versi yang tidak cocok dengan `npx expo install --fix`, cek kesehatan dengan `npx expo-doctor`.
 - **Folder `android/` dan `ios/`:**
-  - Kalau di-gitignore (Continuous Native Generation, mis. higuard-mobile, sewain-mobile, HrisMobile): **jangan edit tangan**, itu hasil generate. Atur native lewat `app.json` / `app.config.*` dan config plugin, lalu `npx expo prebuild --clean` bila perlu.
-  - Kalau ikut di-commit (bare/prebuild, mis. Hi_Guard_rn083, cgp_mobile_rn083): perubahan native boleh di folder itu, tapi samakan juga config-nya di `app.json` / `app.config.*` supaya tidak hilang saat prebuild ulang. Jangan jalankan `prebuild --clean` tanpa izin (menimpa perubahan native).
+  - Kalau di-gitignore (Continuous Native Generation): **jangan edit tangan**, itu hasil generate. Atur native lewat `app.json` / `app.config.*` dan config plugin, lalu `npx expo prebuild --clean` bila perlu.
+  - Kalau ikut di-commit (bare/prebuild): perubahan native boleh di folder itu, tapi samakan juga config-nya di `app.json` / `app.config.*` supaya tidak hilang saat prebuild ulang. Jangan jalankan `prebuild --clean` tanpa izin (menimpa perubahan native).
 - **Navigasi pakai Expo Router** kalau proyek memakainya: setiap file di `app/` (atau `src/app/`) adalah screen, `_layout.tsx` adalah navigator. Komponen, hook, dan util di luar folder route. Import `Link`, `router`, `useLocalSearchParams` dari `expo-router`.
 - Utamakan modul resmi `expo-*` sebelum library pihak ketiga. Library dengan kode native butuh development build (`npx expo run:android` / `eas build --profile development`); Expo Go tidak cukup.
 - Styling: ikuti yang dipakai proyek (NativeWind / `className` kalau ada, jangan campur StyleSheet baru tanpa alasan).
 - Env: variabel yang dibaca di app harus berawalan `EXPO_PUBLIC_`; jangan taruh secret di situ (ikut ter-bundle ke app).
-- **Build & rilis lewat EAS**, bukan Gradle/Xcode manual: `npx eas-cli build`, `eas submit`, dan `eas update` (OTA, **hanya kalau `expo-updates` terpasang**; saat ini belum ada proyek yang memasangnya, jangan pasang tanpa izin). Profil ada di `eas.json`. Versi diatur di `app.json` / `app.config.*` (`version`, `android.versionCode`, `ios.buildNumber`) atau `autoIncrement` di `eas.json`; kalau `eas.json` berisi `"appVersionSource": "remote"`, nomor build dipegang server EAS (`npx eas-cli build:version:set`), bukan file lokal. OTA update hanya untuk perubahan JS/aset; perubahan native atau SDK butuh build baru, dan cek `runtimeVersion`.
+- **Build & rilis lewat EAS**, bukan Gradle/Xcode manual: `npx eas-cli build`, `eas submit`, dan `eas update` (OTA, **hanya kalau `expo-updates` terpasang**; jangan pasang tanpa persetujuan pemilik proyek). Profil ada di `eas.json`. Versi diatur di `app.json` / `app.config.*` (`version`, `android.versionCode`, `ios.buildNumber`) atau `autoIncrement` di `eas.json`; kalau `eas.json` berisi `"appVersionSource": "remote"`, nomor build dipegang server EAS (`npx eas-cli build:version:set`), bukan file lokal. OTA update hanya untuk perubahan JS/aset; perubahan native atau SDK butuh build baru, dan cek `runtimeVersion`.
 - Jangan commit `credentials.json`, keystore, atau `google-services.json` berisi rahasia; pakai EAS credentials / EAS secrets.
 - Sebelum bilang selesai: `npx tsc --noEmit` dan `npx expo lint` (atau script lint/test di `package.json`) harus bersih.
 
 #### React Native CLI + EAS (tanpa Expo framework)
 
-Berlaku kalau proyek **tidak** punya dependency `expo` tapi ada `eas.json` (mis. HongkongMobile_rn083). Kode dan UI ikuti `react-native-cli`; build dan rilis ikuti aturan ini, bukan `rn-publish`.
+Berlaku kalau proyek **tidak** punya dependency `expo` tapi ada `eas.json`. Kode dan UI ikuti `react-native-cli`; build dan rilis ikuti aturan ini, bukan `rn-publish`.
 
-- **Build & rilis lewat EAS Build**, pakai script yang sudah ada di `package.json` (mis. `npm run eas:build:android:preview`, `eas:build:android:prod`, `eas:build:all:prod`) atau `npx eas-cli build -p <android|ios> --profile <development|preview|production>`. Jangan bikin alur Gradle/Xcode release manual baru kecuali diminta.
+- **Build & rilis lewat EAS Build**, pakai script `eas:*` di `package.json` bila ada, atau `npx eas-cli build -p <android|ios> --profile <development|preview|production>`. Jangan bikin alur Gradle/Xcode release manual baru kecuali diminta.
 - Profil: `development` = APK debug internal, `preview` = APK release internal untuk testing, `production` = AAB/IPA untuk store. Jangan ubah profil `eas.json` tanpa menyebut dampaknya.
 - `android/` dan `ios/` adalah sumber asli (tidak ada prebuild): perubahan native dilakukan langsung di situ. **Jangan** jalankan `expo prebuild` dan jangan pasang `expo` / `expo-updates` / `expo-dev-client` tanpa izin.
 - Versi: kalau `"appVersionSource": "remote"`, `versionCode`/`buildNumber` dipegang server EAS (`autoIncrement` di profil production; atur manual dengan `npx eas-cli build:version:set`). `versionName` / `CFBundleShortVersionString` tetap diatur di `android/app/build.gradle` dan `Info.plist`.
@@ -566,7 +566,7 @@ Untuk database:
 - Pastikan query memperhatikan scope business/outlet/user.
 - Jangan kirim `undefined` ke Prisma.
 - Validasi Decimal sebelum disimpan.
-<!-- END:aturan-umum-risto -->
+<!-- END:aturan-umum -->
 
 ---
 
